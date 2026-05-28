@@ -1,0 +1,6 @@
+{
+  "name": "BotTracker",
+  "description": "A cyberbiologic habit tracker. Level up your robotic avatar, defeat anti-habit bosses, and establish permanent progress.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-primary: #002e7a;
+  --color-brand-secondary: #d6d6d6;
+  --color-brand-accent: #232323;
+  --color-brand-bg: #10002B;
+
+  --font-righteous: 'Righteous', cursive;
+  --font-pixel: 'Righteous', monospace; /* fallback for pixel */
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-secondary font-righteous overflow-hidden;
+    /* We'll use absolute layout to contain the app in mobile size */
+  }
+
+  /* Pixel rendering helper for sprites */
+  .pixelated {
+    image-rendering: pixelated;
+  }
+}

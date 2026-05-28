@@ -1,0 +1,37 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} { 
+      allow read, write: if false; 
+    }
+
+    // Primitive Helpers
+    function isSignedIn() { return request.auth != null; }
+    function existing() { return resource.data; }
+    function incoming() { return request.resource.data; }
+    
+    // User validation Blueprint
+    function isValidUser(data) {
+      return data.uid is string && 
+             data.totalXP is number && 
+             data.currentCash is number && 
+             data.uid == request.auth.uid;
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && userId == request.auth.uid;
+      // No 'allow list' because users shouldn't query the whole collection
+      
+      allow create: if isSignedIn() && 
+                    userId == request.auth.uid &&
+                    isValidUser(incoming());
+                    
+      allow update: if isSignedIn() && 
+                    userId == request.auth.uid &&
+                    isValidUser(incoming()) &&
+                    incoming().uid == existing().uid; // Immutable uid
+    }
+  }
+}

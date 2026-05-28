@@ -1,0 +1,56 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a user's profile, economy, and streaks",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "totalXP": { "type": "number", "description": "Never decreases. Controls level." },
+        "currentCash": { "type": "number", "description": "Spendable currency." },
+        "lastActiveDate": { "type": "string", "description": "YYYY-MM-DD string to check yesterday's missed habits" },
+        "perfectDays": { "type": "number" },
+        "bestStreak": { "type": "number" },
+        "purchasedCosmetics": { "type": "array", "description": "List of string IDs of items bought" },
+        "activeCosmetics": { "type": "array" },
+        "activeBoosts": {
+          "type": "object",
+          "properties": {
+            "xpBoostDate": { "type": "string" },
+            "doubleCashDate": { "type": "string" },
+            "shieldDate": { "type": "string" }
+          }
+        },
+        "habits": {
+          "type": "object",
+          "description": "The exact 3 habits tracked by this app.",
+          "properties": {
+            "stretch": { "$ref": "#/entities/HabitState" },
+            "study": { "$ref": "#/entities/HabitState" },
+            "sleep": { "$ref": "#/entities/HabitState" }
+          }
+        },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["uid", "totalXP", "currentCash"]
+    },
+    "HabitState": {
+      "title": "Habit State",
+      "description": "State of a specific habit",
+      "type": "object",
+      "properties": {
+        "currentStreak": { "type": "number" },
+        "bestStreak": { "type": "number" },
+        "lastCompletedDate": { "type": "string", "description": "YYYY-MM-DD" },
+        "history": { "type": "array", "description": "List of YYYY-MM-DD completions. Optional." }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "#/entities/User",
+      "description": "User profiles. Users can only read and update their own profile."
+    }
+  }
+}
